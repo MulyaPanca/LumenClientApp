@@ -3,6 +3,9 @@
       return htmlspecialchars((string) $value);
   };
   $status = $old['status'] ?? 'draft';
+  $action  = $action  ?? '/posts/store';
+  $heading = $heading ?? 'Tambah Post';
+  $listUrl = $listUrl ?? '/posts/get-request-json';
 ?>
 <html>
   <head>
@@ -11,7 +14,7 @@
   </head>
   <body>
     <div class="container">
-      <h1>Tambah Post</h1>
+      <h1><?php echo $e($heading); ?></h1>
 
       <?php if (!empty($errors)) { ?>
         <div class="alert alert-danger">
@@ -23,7 +26,7 @@
         </div>
       <?php } ?>
 
-      <form action="/posts/store" method="POST">
+      <form action="<?php echo $e($action); ?>" method="POST">
         <div class="form-group">
           <label for="title">Title</label>
           <input type="text" class="form-control" id="title" name="title"
@@ -45,7 +48,7 @@
         </div>
 
         <button type="submit" class="btn btn-primary">Simpan</button>
-        <a href="/posts/get-request-json" class="btn btn-secondary">Lihat Daftar Post</a>
+        <a href="<?php echo $e($listUrl); ?>" class="btn btn-secondary">Lihat Daftar Post</a>
       </form>
     </div>
   </body>

@@ -18,7 +18,11 @@ $router->get('/', function () use ($router) {
 });
 
 $router->get('/posts/get-request-json', 'PostsController@getRequestJson');
-$router->get('/posts/get-request-xml', 'PostsController@getRequestXml');
 $router->get('/posts/post-request-json', 'PostsController@postRequestJson');
 $router->get('/posts/create', 'PostsController@createForm');
 $router->post('/posts/store', 'PostsController@storeForm');
+
+$router->get('/posts/get-request-xml', 'PostsController@getRequestXml');
+$router->get('/posts/post-request-xml', 'PostsController@postRequestXml');
+$router->get('/posts/create-xml', 'PostsController@createFormXml');
+$router->post('/posts/store-xml', 'PostsController@storeFormXml');
